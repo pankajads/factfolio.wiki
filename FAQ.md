@@ -1,6 +1,6 @@
 # FAQ
 
-## Windows/macOS says the executable is from an "unknown publisher" and could contain malware. Is it safe?
+## Windows/macOS says the executable is from an "unknown publisher" / "could not verify it's free of malware". Is it safe?
 
 That warning is expected, and it isn't specific to what's inside this
 particular file — Windows SmartScreen and macOS Gatekeeper flag **any**
@@ -16,9 +16,21 @@ source itself is MIT-licensed and readable in this repository.
 
 If you do want the standalone executable:
 
-- **macOS:** right-click (or Control-click) the file → **Open** → confirm
-  in the dialog. This only needs doing once per file. Or, from a terminal:
-  `xattr -d com.apple.quarantine ./factfolio-macos-arm64`
+- **macOS (Terminal, most reliable):**
+  ```bash
+  xattr -d com.apple.quarantine ./factfolio-macos-arm64
+  chmod +x ./factfolio-macos-arm64
+  ./factfolio-macos-arm64 init
+  ```
+  This removes the quarantine flag the browser set on download — the flag
+  Gatekeeper actually checks — so it launches with no dialog at all.
+  Current macOS (Sonoma/Sequoia) shows the stricter *"Apple could not
+  verify … is free of malware"* wording for a fully unsigned binary like
+  this one, and often skips straight past a right-click→Open bypass
+  entirely, so the Terminal route above is the dependable one. If you'd
+  rather not use Terminal: try running it once (it'll be blocked), then
+  **System Settings → Privacy & Security** → scroll to the bottom, where
+  a blocked-app notice with an **Open Anyway** button appears.
 - **Windows:** click **More info**, then **Run anyway** in the SmartScreen
   dialog.
 
