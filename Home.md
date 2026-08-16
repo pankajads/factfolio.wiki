@@ -58,7 +58,9 @@ uvx factfolio report    # full multi-agent review → reports/
 
 More install options, including a standalone executable for people who'd
 rather not have Python involved at all, on the [Installing](Installing)
-page.
+page. Everything here is a terminal tool — no GUI, no browser — including
+`factfolio mcp`, which runs the same engine as a standalone MCP server for
+external clients like the VS Code Claude extension or Claude Desktop.
 
 ---
 

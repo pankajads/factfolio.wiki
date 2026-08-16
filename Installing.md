@@ -39,9 +39,11 @@ chmod +x factfolio-macos-arm64
 ./factfolio-macos-arm64 init
 ```
 
-Single file, every dependency baked in (~130–185MB) — nothing else to
-install. Double-clicking it with no arguments now opens the dashboard
-directly instead of vanishing (fixed in v0.1.2).
+Single file, every dependency baked in — nothing else to install.
+Double-clicking it with no arguments shows an instant status snapshot (if
+you already have holdings in place) and the numbered next steps — plain
+terminal output, identical on every platform, no window to vanish before
+you can read it.
 
 **Your OS will warn you before running it.** These builds aren't
 code-signed — see [FAQ](FAQ) for why that warning appears and how to get
@@ -66,5 +68,5 @@ in the repo for the full contributor workflow.
 `factfolio report` and `factfolio chat` need the separate `claude` CLI
 logged in (`claude login`) or `ANTHROPIC_API_KEY` set — no install method
 above changes that. `factfolio status`, `validate`, `cron`, and
-`estimate-dates`, plus the dashboard's Overview tab, need neither; they're
-pure deterministic Python. See [FAQ](FAQ).
+`estimate-dates` need neither; they're pure deterministic Python. See
+[FAQ](FAQ).
